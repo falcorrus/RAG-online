@@ -53,23 +53,14 @@
       gtag('js', new Date());
       gtag('config', 'G-W2FKP6S6QN');
     </script>
-    <!-- Rybbit Analytics: свой site-id на каждый (под)домен -->
+    <!-- Rybbit Analytics: один сайт easyfaq.online на все поддомены (разбивка по hostname в фильтре) -->
     <script>
       (function () {
-        var ids = {
-          'easyfaq.online': 'ec1cc087d44d', 'www.easyfaq.online': 'ec1cc087d44d',
-          'coin.easyfaq.online': '777f41330436', 'yury.easyfaq.online': '6d6547187fff',
-          'esimbot.easyfaq.online': '8d53b4c37ce8', 'ff.easyfaq.online': '4abffb8aca0c',
-          'alex78.easyfaq.online': 'e63db0336d10', 'myproject.easyfaq.online': '850ec427382c',
-          'faqanswers.easyfaq.online': 'cf15ee6350e0', 'spain.easyfaq.online': '1a881441d2f2',
-          'cafeymas.easyfaq.online': 'e8680689cdd5'
-        };
-        var id = ids[location.hostname];
-        if (!id) return;
+        if (!/(^|\.)easyfaq\.online$/.test(location.hostname)) return;
         var s = document.createElement('script');
         s.src = 'https://analytics.reloto.ru/api/script.js';
         s.defer = true;
-        s.setAttribute('data-site-id', id);
+        s.setAttribute('data-site-id', 'ec1cc087d44d');
         document.head.appendChild(s);
       })();
     </script>
