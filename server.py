@@ -129,7 +129,7 @@ def get_tenant_info_by_host(host: str):
     host = host.lower().split(':')[0]
     
     # 1. Main site - Always primary admin and primary folder
-    if host in ["easyfaq.online", "rag.reloto.ru", "localhost", "127.0.0.1"]:
+    if host in ["easyfaq.online", "rag.reloto.ru", "dev.rag.reloto.ru", "localhost", "127.0.0.1"]:
         return "ekirshin@gmail.com", "ekirshin"
 
     # 2. Project subdomains (*.easyfaq.online or *.rag.reloto.ru)
@@ -789,7 +789,7 @@ async def register(auth: UserAuth, background_tasks: BackgroundTasks):
 @app.get("/api/settings")
 async def get_public_settings(request: Request, lang: str = "ru"):
     host = request.headers.get("host", "").lower().split(':')[0]
-    is_main_site = host in ["easyfaq.online", "rag.reloto.ru", "localhost", "127.0.0.1"]
+    is_main_site = host in ["easyfaq.online", "rag.reloto.ru", "dev.rag.reloto.ru", "localhost", "127.0.0.1"]
     
     owner_email, subdomain = get_tenant_info_by_host(host)
     if not owner_email:

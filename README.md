@@ -88,24 +88,24 @@ telegram @my_contact
 **Схема работы деплоя:**
 1.  **Локальный коммит:** Скрипт фиксирует все изменения.
 2.  **Push на VPS:** Код отправляется в соответствующий репозиторий (`vps` для продакшена, `dev` для тестов).
-3.  **Обновление файлов:** На сервере срабатывает Git-hook, который обновляет рабочие файлы в нужной папке (`/opt/RAG-online` или `/opt/RAG-online-dev`).
-4.  **Перезапуск:** Соответствующий сервис (`rag-online` или `rag-online-dev`) перезапускается автоматически.
+3.  **Обновление файлов:** На сервере срабатывает Git-hook, который обновляет рабочие файлы в нужной папке (прод: `/opt/easyFAQ.online` на `vps.reloto.ru`; dev-окружение на новый VPS пока не перенесено).
+4.  **Перезапуск:** Сервис `easyfaq-online` перезапускается автоматически.
 
 **Если VPS не обновился (ручная синхронизация):**
 Если пуш на VPS завершился ошибкой или код на сайте остался старым, выполните:
 ```bash
-ssh root@server.reloto.ru "cd /opt/RAG-online && git fetch origin && git reset --hard origin/master"
+ssh vps "/opt/easyFAQ.online.git/hooks/post-receive"
 ```
 
 **Откат к предыдущим версиям:**
 На VPS хранится история всех деплоев. Чтобы вернуться к старой версии:
 1.  Посмотрите список последних "точек":
     ```bash
-    ssh root@server.reloto.ru "cd /opt/RAG-online && git log --oneline -n 10"
+    ssh vps "git --git-dir=/opt/easyFAQ.online.git log --oneline -n 10"
     ```
 2.  Откатитесь к нужной точке (замените `hash` на код коммита):
     ```bash
-    ssh root@server.reloto.ru "cd /opt/RAG-online && git reset --hard hash"
+    git push -f vps hash:master   # хук сам обновит файлы и перезапустит сервис
     ```
 
 *Примечание: GitHub является основным архивом проекта. Всегда синхронизируйте локальную копию с GitHub перед серьезными изменениями.*

@@ -16,7 +16,7 @@ git add .
 # 2. Commit
 git commit -m "$MSG"
 
-# 3. Push to VPS (Deploys to /var/www/rag.reloto.ru)
+# 3. Push to VPS (vps.reloto.ru → /opt/easyFAQ.online, хук post-receive + рестарт easyfaq-online)
 echo "📤 Pushing to VPS..."
 git push vps master
 
